@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveX | Premium</title>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>DriveX | Premium</h1>
+        </div>
+    </header>;
+
+
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #b6b6b6;
+            /* Змінні для форми реєстрації */
+            --bg-modal: rgba(15, 15, 15, 0.9);
+            --accent-neon: #ffffff;
+            --border-glass: rgba(255, 255, 255, 0.15);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        h1 {
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            margin: 10px 0;
+            padding: 0 20px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Захист від появи горизонтальної прокрутки */
+        }
+
+        /* ГОЛОВНИЙ ЕКРАН */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                            url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* КНОПКА НА ГОЛОВНОМУ ЕКРАНІ */
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 15px 38px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 20px;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 1);
+            color: #000000;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ КАРТОК (ВИРІВНЮВАННЯ НА НОУТБУКАХ) */
+        .products-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch; /* Робить всі картки в ряду одинакової висоти */
+            flex-wrap: wrap; /* Дозволяє карткам переноситись, якщо екран замалий */
+            padding: 40px 20px;
+            margin-top: 40px;
+            gap: 30px; /* Фіксований рівний відступ між картками */
+        }
+
+        /* КАРТКА МАШИНИ */
+        .glass-car-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 350px; /* Ширина картки на великих екранах */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            flex-direction: column; /* Вертикальне вирівнювання вмісту картки */
+        }
+
+        .glass-car-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-img-box {
+            width: 100%;
+            height: 210px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .glass-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .glass-content {
+            padding: 0 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Змушує контент розтягуватися рівномірно */
+        }
+
+
+.glass-title {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 10px 0 5px 0;
+        }
+
+        .glass-price {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 15px 0;
+        }
+
+        /* ХАРАКТЕРИСТИКИ (Притиснуті до кнопок) */
+        .glass-specs-row {
+            display: flex;
+            gap: 12px;
+            margin-top: auto; /* Штовхає цей блок до самого низу картки для вирівнювання */
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .glass-specs-row span {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .glass-btn {
+            width: 100%;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.01);
+        }
+
+        /* ВІДЖЕТ ЧАТУ */
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            transition: transform 0.3s;
+        }
+        .chat-toggle-btn:hover { transform: scale(1.1); }
+
+        .chat-widget {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 320px;
+            height: 400px;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            flex-direction: column;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            z-index: 2000;
+        }
+
+        .chat-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+        .chat-seller-info { display: flex; align-items: center; gap: 8px; }
+        .online-status { width: 8px; height: 8px; background: #00ff66; border-radius: 50%; box-shadow: 0 0 8px #00ff66; }
+        .chat-close { font-size: 24px; cursor: pointer; color: rgba(255, 255, 255, 0.6); }
+
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { padding: 8px 14px; border-radius: 14px; font-size: 14px; max-width: 80%; word-wrap: break-word; }
+        .message.system { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.5); align-self: center; font-size: 12px; }
+        .message.user { background: #ffffff; color: #000000; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .message.seller { background: rgba(255, 255, 255, 0.1); color: #ffffff; align-self: flex-start; border: 1px solid rgba(255, 255, 255, 0.1); border-bottom-left-radius: 2px; }
+
+
+.chat-input-area { padding: 12px; display: flex; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.2); }
+        .chat-input-area input { flex: 1; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 10px 14px; border-radius: 8px; color: #fff; outline: none; }
+        .chat-input-area button { background: #ffffff; border: none; padding: 0 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* =======================================================
+           СВІЖІ СТИЛІ ДЛЯ МОДАЛЬНОГО ВІКНА ЗАМОВЛЕННЯ (GLASSMORPHISM)
+           ======================================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: var(--bg-modal);
+            padding: 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 30px;
+            cursor: pointer;
+            color: rgba(255,255,255,0.5);
+            transition: color 0.3s;
+        }
+        .close-btn:hover { color: #ffffff; }
+
+        .modal h2 {
+            margin: 0 0 25px 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group label {
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .input-group input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .payment-method {
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .payment-method p {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #ffffff;
+        }
+        .radio-label input {
+            accent-color: #ffffff;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .card-details {
+            background: rgba(255, 255, 255, 0.03);
+
+
+padding: 18px;
+            border-radius: 14px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            margin-bottom: 25px;
+        }
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+        .card-row .input-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .hidden { display: none; }
+
+        .submit-btn {
+            width: 100%;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 16px;
+            color: #000000;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .submit-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        /* =======================================================
+           📱 АДАПТИВНІСТЬ ДЛЯ ТЕЛЕФОНІВ (Екрани менше 768px)
+           ======================================================= */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem; /* Зменшуємо текст головного екрана, щоб влізав */
+            }
+
+            .btn-glass {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+
+            .products-container {
+                padding: 20px 15px; /* Менші відступи по боках на телефоні */
+                gap: 20px;
+            }
+
+            .glass-car-card {
+                max-width: 100%; /* Картки розтягуються під ширину екрана смартфона */
+            }
+
+            .glass-img-box {
+                height: 180px; /* Компактніша висота фото на мобільних */
+            }
+
+            /* Налаштування чату під телефон */
+            .chat-widget {
+                width: calc(100% - 30px); /* Чат стає широким майже на весь екран смартфона */
+                right: 15px;
+                bottom: 85px;
+                height: 350px;
+            }
+            
+            .chat-toggle-btn {
+                bottom: 15px;
+                right: 15px;
+                width: 55px;
+                height: 55px;
+                font-size: 24px;
+            }
+        }
+
+        /* СТИЛІ НАВІГАЦІЇ (GLASSMORPHISM) */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 2500;
+    box-sizing: border-box;
+}
+
+.logo h1 {
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* АДАПТИВНІСТЬ ДЛЯ СМАРТФОНІВ */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 0 20px;
+    }
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    .nav-menu {
+        gap: 15px;
+    }
+    .nav-link {
+        font-size: 12px;
+    }
+}
+
+    </style>
+</head>
+
+<header class="main-header">
+    <div class="logo">
+        <h1>DriveX | Premium</h1>
+    </div>
+    <nav class="nav-menu">
+        <a class="nav-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Головна</a>
+        <a class="nav-link" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Каталог</a>
+        <a class="nav-link" onclick="toggleChat()">Консультація</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Драйв твого життя</h1>
+        <h1>Найкращі авто в Стрию</h1>
+        <button class="btn-glass" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Дивитись машини!!</button>
+    </div>
+</section>
+
+
+
+<div class="search-box">
+    <input type="text" id="searchCar" placeholder="🔍 Пошук тачки за назвою...">
+</div>
+<style>
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    width: 100%;
+}
+
+#searchCar {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    font-size: 16px;
+    color: #fff;
+    /* Твій фірмовий гласморфізм */
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px); 
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Ефект неонового свічення при кліку */
+#searchCar:focus {
+    border-color: #00f2fe; 
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.6); 
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Налаштування кольору підказки (placeholder) */
+#searchCar::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+</style>
+<script>
+// Чекаємо, поки завантажиться вся сторінка, щоб JS точно побачив елементи
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById('searchCar');
+    
+    // УВАГА: Заміни '.glass-car-card' на клас своєї картки машини!
+    const carCards = document.querySelectorAll('.glass-car-card'); 
+
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        
+        carCards.forEach(card => {
+            // УВАГА: Заміни 'h3' на тег, де у тебе написана назва (наприклад, h2)
+            const title = card.querySelector('.glass-content  .glass-title').textContent.toLowerCase();
+            
+            // Якщо назва машини містить пошуковий запит
+            if (title.includes(query)) {
+                // Показуємо картку. Якщо у тебе флекси — можна написати 'flex'
+                card.style.display = 'block'; 
+            } else {
+                card.style.display = 'none'; // Ховаємо картку
+            }
+        });
+    });
+});
+</script>
+
+
+<div id="catalog" class="products-container">
+    
+    <div class="glass-car-card">
+        <div class="glass-img-box">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" alt="Mercedes AMG">
+        </div>
+        <div class="glass-content">
+            <h3 class="glass-title">Mercedes-Benz AMG GT</h3>
+            <p class="glass-price">
+                <del style="color: rgba(255,255,255,0.4); font-size: 14px; margin-right: 10px;">175 000 $</del> 150 000 $
+            </p>
+            <h3 class="glass-title">Новенька з салону</h3>
+            <p class="glass-price">Зараз доступна для замовлення та тест-драйву.</p>
+            
+            <div class="glass-specs-row">
+                <span>🚀 4.0L</span>
+                <span>Пробіг:0 км</span>
+            </div>
+            <button class="glass-btn">Замовити</button>
+        </div>
+    </div>
+
+    <div class="glass-car-card">
+        <div class="glass-img-box">
+            <img src="data:image/jpeg;base64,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" alt="BMW M3">
+
+        </div>
+        <div class="glass-content">
+            <h3 class="glass-title">BMW M3</h3>
+            <p class="glass-price">
+                <del style="color: rgba(255,255,255,0.4); font-size: 14px; margin-right: 10px;">140 000 $</del> 125 000 $
+            </p>
+            
+            <h3 class="glass-title">Машина не була в ДТП</h3>
+            <p class="glass-price">Зараз доступна для замовлення</p>
+
+            <div class="glass-specs-row">
+                <span>🚀 4.4L</span>
+                <span>Пробіг: 100 км</span>
+            </div>
+            <button class="glass-btn">Замовити</button>
+        </div>
+    </div>
+
+    <div id="catalog" class="products-container">
+    
+        <div class="glass-car-card">
+            <div class="glass-img-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx3SQX_cNxgKk6m_cxiLefRKAmr4CE_sAkRw&s" alt="BMW M5 F90"></div>
+            <div class="glass-content">
+                <h3 class="glass-title">BMW M5 F90</h3>
+                <p class="glass-price">
+                    <del style="color: rgba(255,255,255,0.4); font-size: 14px; margin-right: 10px;">70 000$</del>65 000$</p> 
+                <h3 class="glass-title">Була в ДТП 1 раз.</h3>
+                <p class="glass-price">Зараз доступна для замовлення</p>
+                
+                <div class="glass-specs-row">
+                    <span>🚀 4.4L</span>
+                    <span>Пробіг:63тис. км</span>
+                </div>
+                <button class="glass-btn">Замовити</button>
+            </div>
+        </div>
+
+
+        <div class="glass-car-card">
+            <div class="glass-img-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD5x_G64uRZjyoQnALB5zV9Nla64wN5v-QyQ&s" alt="Lada Vesta"></div>
+            <div class="glass-content">
+                <h3 class="glass-title">Lada Vesta</h3>
+                <p class="glass-price">
+                    <del style="color: rgba(255,255,255,0.4); font-size: 14px; margin-right: 10px;">12 000 $</del>10 000 $</p>
+                <h3 class="glass-title">Була в ДТП 67 раз.</h3>
+                <p class="glass-price">Зараз доступна для замовлення</p>
+                
+                <div class="glass-specs-row">
+                    <span>🚀 5.0L</span>
+                    <span>Пробіг:1 200 000 тис. км</span>
+                </div>
+                <button class="glass-btn">Замовити</button>
+            </div>
+        </div>
+
+
+
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="modalCarTitle">Оформлення замовлення</h2>
+        
+        <form id="orderForm">
+            <div class="input-group">
+                <label for="userName">Ім'я та Прізвище</label>
+                <input type="text" id="userName" required placeholder="Максим Максимов">
+            </div>
+            
+            <div class="input-group">
+                <label for="userPhone">Номер телефону</label>
+                <input type="tel" id="userPhone" required placeholder="+380">
+            </div>
+
+            <div class="payment-method">
+                <p>Спосіб оплати:</p>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="cash" checked>
+                        <span>При отриманні</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="card">
+                        <span>Оплата карткою</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="cardDetails" class="card-details hidden">
+                <div class="input-group">
+                    <label for="cardNumber">Номер карти</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div class="card-row">
+                    <div class="input-group">
+                        <label for="cardExpiry">Термін дії</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="input-group">
+                        <label for="cardCvv">CVV</label>
+                        <input type="password" id="cardCvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Підтвердити замовлення</button>
+        </form>
+    </div>
+</div>
+
+<div class="chat-toggle-btn" onclick="toggleChat()">💬</div>
+
+<div id="chatWidget" class="chat-widget">
+    <div class="chat-header">
+        <div class="chat-seller-info">
+            <div class="online-status"></div>
+            <strong>Консультант DriveX</strong>
+        </div>
+        <span class="chat-close" onclick="toggleChat()">&times;</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message system">Менеджер онлайн. Напишіть нам!</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ваше повідомлення..." onkeypress="handleChatKey(event)">
+        <button onclick="sendChatMessage()">➔</button>
+    </div>
+</div>
+
+<script>
+
+    // 1. Знаходимо головний контейнер, в якому лежать всі твої тачки
+// (Зазвичай це див з класом типу .cars-container, .wrapper або просто body. Заміни на свій, якщо треба)
+const container = document.querySelector('.glass-car-card').parentElement;
+
+// 2. Отримуємо всі картки тачок і перетворюємо їх у звичайний масив
+const cardsArray = Array.from(container.querySelectorAll('.glass-car-card'));
+
+// 3. Алгоритм випадкового перемішування (Фішера-Єйтса)
+for (let i = cardsArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    // Міняємо картки місцями
+    [cardsArray[i], cardsArray[j]] = [cardsArray[j], cardsArray[i]];
+}
+
+// 4. Очищаємо контейнер і закидуємо тачки вже у випадковому порядку
+cardsArray.forEach(card => container.appendChild(card));
+
+
+
+
+// ЛОГІКА МОДАЛЬНОГО ВІКНА ТА РЕЄСТРАЦІЇ ОПЛАТИ
+const modal = document.getElementById('orderModal');
+const closeBtn = document.querySelector('.close-btn');
+
+
+const orderForm = document.getElementById('orderForm');
+const paymentRadios = document.querySelectorAll('input[name="payment"]');
+const cardDetails = document.getElementById('cardDetails');
+const carButtons = document.querySelectorAll('.glass-btn');
+const modalCarTitle = document.getElementById('modalCarTitle');
+
+let selectedCar = "";
+
+// Відкриття форму при кліку на "Замовити"
+carButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        // Отримуємо назву машини з картки, де натиснули кнопку
+        const card = e.target.closest('.glass-car-card');
+        selectedCar = card.querySelector('.glass-title').innerText;
+        
+        modalCarTitle.innerText = "Замовлення " + selectedCar;
+        modal.style.display = 'flex';
+    });
+});
+
+// Закриття форми на хрестик
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// Закриття форми при кліку на фон
+window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Перемикання способів оплати
+paymentRadios.forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        const cardInputs = [
+            document.getElementById('cardNumber'),
+            document.getElementById('cardExpiry'),
+            document.getElementById('cardCvv')
+        ];
+
+        if (e.target.value === 'card') {
+            cardDetails.classList.remove('hidden');
+            cardInputs.forEach(input => input.required = true);
+        } else {
+            cardDetails.classList.add('hidden');
+            cardInputs.forEach(input => {
+                input.required = false;
+                input.value = '';
+            });
+        }
+    });
+});
+
+// НАДСИЛАННЯ ФОРМИ З СКЛЕЮВАННЯМ ПЛЮСАМИ ЗАМІСТЬ ДУЖОК СИМВОЛУ \n
+orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('userName').value;
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    const methodText = paymentMethod === 'card' ? 'Карткою' : 'При отриманні';
+
+    // Рядок повністю склеєний плюсами, жодних проблем не буде
+    alert("Вітаємо, " + name + "! " + "Ваше замовлення на авто " + selectedCar + " успішно прийнято. " + "Спосіб оплати: " + methodText + ".");
+    
+    orderForm.reset();
+    cardDetails.classList.add('hidden');
+    modal.style.display = 'none';
+});
+
+// СКРИПТ КРОКІВ ДЛЯ ПОСЛІДОВНОГО ДІАЛОГУ (ТВІЙ ОРИГІНАЛЬНИЙ ЧАТ)
+let chatStep = 1;
+
+function toggleChat() {
+    const chat = document.getElementById('chatWidget');
+    chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const messageText = input.value.trim();
+    if (messageText === '') return;
+
+    const messagesContainer = document.getElementById('chatMessages');
+
+    // Твоє повідомлення
+    const userMessage = document.createElement('div');
+    userMessage.className = 'message user';
+    userMessage.innerText = messageText;
+    messagesContainer.appendChild(userMessage);
+
+    input.value = '';
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    // Відповіді бота по черзі
+    setTimeout(() => {
+        const sellerMessage = document.createElement('div');
+        sellerMessage.className = 'message seller';
+
+        if (chatStep === 1) {
+            sellerMessage.innerText = 'Доброго дня!';
+            chatStep = 2;
+        } 
+        else if (chatStep === 2) {
+            sellerMessage.innerText = 'Ви замовляли машину?';
+            chatStep = 3;
+        } 
+        else if (chatStep === 3) {
+            sellerMessage.innerText = 'Яку марку машини ви замовляли?';
+            chatStep = 4;
+        } 
+        else if (chatStep === 5) {
+            sellerMessage.innerText = 'Для уточнення деталей дайте свій номер телефону.';
+            chatStep = 6;
+        } 
+        else if (chatStep === 7) {
+            sellerMessage.innerText = 'Дякуємо! Ми вам зателефонуємо в найближчий час. З повагою, ваш DriveX! 🏎️';
+            chatStep = 8;
+        } else {
+            sellerMessage.innerText = 'Менеджер отримав ваші дані, скоро наберемо!';
+        }
+
+messagesContainer.appendChild(sellerMessage);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }, 1200);
+}
+
+function handleChatKey(event) {
+    if (event.key === 'Enter') {
+        sendChatMessage();
+    }
+}
+</script>
+
+</body>
+</html>
